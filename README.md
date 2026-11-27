@@ -31,9 +31,11 @@ The output folder contains all outputs, along with some animations of the model 
 
 ## How to render
 
-For viewing: You can simply read the story and look at the animations in the output folder
+### For viewing: 
 
-For exploring:
+You can simply read Story.html and look at the animations in the output folder
+
+### For exploring:
 
 Install the packages:
 
