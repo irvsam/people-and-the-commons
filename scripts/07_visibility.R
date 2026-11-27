@@ -16,21 +16,51 @@ set.seed(42)
 # ---- helpers ---------------------------------------------------------------
 
 # to get the gini coefficient
+
 gini <- function(x) {
-  x <- sort(x); n <- length(x)
-  if (sum(x) <= 0) return(0)
-  2 * sum(seq_len(n) * x) / (n * sum(x)) - (n + 1) / n
+  x <- sort(x)                      # poorest first, richest last
+  n <- length(x)
+  total <- sum(x)
+  
+  if (total <= 0) return(0)         # if nobody has anything
+  
+  ranks <- seq_len(n)              # 1 = poorest, n = richest
+  rank_weighted_sum <- sum(ranks * x)
+  
+  # Large when the big values sit at the high ranks (wealth concentrated at the top)
+  top_heaviness <- 2 * rank_weighted_sum / (n * total)
+  
+  # What top_heaviness would be if everyone had exactly the same amount
+  equal_baseline <- (n + 1) / n
+  
+  top_heaviness - equal_baseline
 }
 
-# ---- ecology module: shared pasture ----------------------------------------
-# G = grass cover (0-1). Regrowth is proportional to G (so a bare pasture recovers slowly),
-# which is what creates a tipping point. Animals eat what they can; 'fed' is the share of
-# their demand that was met.
+# ---- one season on the shared pasture ----------------------------------------
+# takes grass cover at the start of the season, the herders’ animals and the rain, 
+# and returns the grass left at the end plus how well the animals were fed.
+
+# G is a fraction of the ground covered by grass, so it should stay between 0 and 1
 graze_season <- function(G, A, rain, bite = 0.0005, r_grass = 0.9, seed_g = 0.03) {
-  G_pre   <- min(1, G + r_grass * rain * G * (1 - G) + seed_g * rain)
-  demand  <- max(sum(A) * bite, 1e-12)
-  removed <- min(0.9 * G_pre, demand)
-  list(G = G_pre - removed, fed = removed / demand)
+  
+  # 1. Grass regrows first
+  # using logistic growth because of the nature of fields. A bare pasture barely grows, 
+  # a full one barely grows. growth generally peaks in the middle. 
+  # Multiplying by rain makes wet years grow more
+  
+  logistic_growth <- r_grass * rain * G * (1 - G)
+  seed_growth     <- seed_g * rain # this is an addition to the model, basically saying that a bare field can still grow.
+  # G_pre is the grass cover before grazing this season, so it is the starting grass plus everything that grew.
+  G_pre <- min(1, G + logistic_growth + seed_growth)   # min just takes the minimum of the two so we are capping at 100%
+  
+  # 2. Then the animals graze
+  demand    <- max(sum(A) * bite, 1e-12)               # cover the herd would like to eat (1e-12 just prevents dividing by 0 if there are 0 anumals)
+  available <- 0.9 * G_pre                             # 10% of cover can't be eaten
+  removed   <- min(available, demand)
+  
+  # 3. Report
+  list(G = G_pre - removed,                            # cover left after grazing
+       fed = removed / demand)                         # share of demand actually met
 }
 
 # ---- one community over time -------------------------------------------------
