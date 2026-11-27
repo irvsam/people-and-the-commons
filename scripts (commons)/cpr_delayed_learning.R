@@ -1,9 +1,8 @@
 # Mini model: cultural learning under delayed ecological feedback
-# Base R only. Run with: Rscript cpr_delayed_learning.R
 
 set.seed(20261126)
 
-out_dir <- "/home/sandbox/r_cpr_model"
+out_dir <- "/Users/sammyirving/tmp/did we start the fire/output"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 clip <- function(x, lower = 0, upper = 1) {
