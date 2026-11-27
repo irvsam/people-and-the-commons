@@ -1,6 +1,5 @@
 ---
 title: "The commons and the people who share it"
-subtitle: "A short story about feedback loops"
 format:
   html:
     toc: true
