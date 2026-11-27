@@ -8,6 +8,7 @@ library(dplyr); library(purrr); library(ggplot2)
 # returns the value for R after each run so how full the lake is after a run
 step <- function(R, H, r = 1.2) pmin(pmax(R + r * R * (1 - R) - H, 0), 1)
 
+
 # starts at 80% full and over 60 years by default
 # the function gives us the full story of one lake over the given time period.
 run <- function(H, R0 = 0.8, periods = 60) {
@@ -23,5 +24,21 @@ run <- function(H, R0 = 0.8, periods = 60) {
   tibble(time = 0:periods, R = R, H = H)
 }
 
+
+# People's harvest depends on how full the lake is
+harvest_rule <- function(R) {
+  conservation <- plogis(10 * (0.5 - R))   # smooth dial from 0 to 1. When R is low it is near 1 (everyone conserves). When R is high it is near 0 (nobody does).
+  conservation * 0.05 + (1 - conservation) * 0.32 # mixes the two harvests (gentle 0.05, greedy 0.32) according to dial above
+}
+
+run_feedback <- function(R0, periods = 60) {
+  R <- numeric(periods + 1); R[1] <- R0
+  for (t in seq_len(periods)) R[t + 1] <- step(R[t], harvest_rule(R[t]))
+  tibble(time = 0:periods, R = R, R0 = R0)
+}
+
 map_dfr(c(0.05, 0.15, 0.25, 0.30, 0.32), run) |>
   ggplot(aes(time, R, colour = factor(H))) + geom_line()
+
+map_dfr(c(0.05, 0.2, 0.5, 0.8, 0.95), run_feedback) |>
+  ggplot(aes(time, R, colour = factor(R0))) + geom_line()
