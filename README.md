@@ -1,57 +1,56 @@
-# did-we-start-the-fire
-Did we start the fire (??)
+# Feedback loops: a short story in five small models
 
-A simple R project exploring different ways of modeling land use linked to evolutionary theory.
+This was a project aimed at helping me understand how to model feedback loops and looking at some of the models that appear in the papers I am reading for my seminar paper. 
 
-# The format:
+People depend on a resource that renews itself, and the story story is about how they respond and how their responses change when there is a delay in learning.
 
-Each script is a different exploration. The main goal is to get familiar with the different methods used in the literature, and how I can add my own thinking to this space.
+The models have been built to support my understanding of where my next seminar paper will focus: delayed costs and the limits of cultural learning in commons, and prestige-driven cattle accumulation and rangeland degradation. 
 
+## The summarised story
 
-# Extra component, Mini CPR model: delayed cultural learning
+| Scene | Model | Question |
+|---|---|---|
+| 1 | Logistic growth of a slow-breeding herd | What does a loop that limits itself look like? |
+| 2 | Humans arrive and hunt, with no regard to how the herd reacts | What happens when pressure has no feedback? |
+| 3 | A renewable water supply that people read before taking | What does a balancing loop do? |
+| 4 | The same supply, read with a delay | How does lag turn a stabilising loop into swings and collapse? |
+| 5 | A shared pasture with payoff-biased imitation | Does it matter that people watch each other and not the pasture? |
 
-## Purpose
+## Files
 
-Asking one narrow exploratory question:
+- `story.qmd`: the document. Each scene has its own code and figures.
+- `README.md`: this file.
 
-> What happens when a population updates a conservation norm using an ecological signal that is delayed relative to the resource dynamics?
+Related scripts:
 
-(This is a pedagogical prototype)
+- `delayed_learning_model.R`: the original delay-sweep model, restructured with the tidyverse (resource plus a conservation norm with learning lag).
+- `lake_animation.R`: animated water level against the level people are reading.
 
-## Model
+Two other models live outside this folder and are not rendered in the story: the spatial extinction front (humans, hunting, fire, megafauna on a grid) and the rangeland grazing model (cattle, sheep and goats, including the village piosphere map).
 
-The state variables are:
+## How to render
 
-- `R_t`: renewable-resource stock, scaled from 0 to 1.
-- `p_t`: population-level frequency of the conservation norm, scaled from 0 to 1.
+Install the packages:
 
-Current extraction is:
+```r
+install.packages(c("tidyverse", "patchwork", "knitr", "rmarkdown"))
+```
 
-`H_t = p_t h_S + (1 - p_t) h_E`
+You also need Quarto (https://quarto.org). Then, from this folder:
 
-where `h_S` is sustainable harvest and `h_E` is exploitative harvest.
+```
+quarto render story.qmd
+```
 
-The resource follows logistic regeneration with extraction:
+This produces a single self-contained `story.html`. Rendering runs all the simulations, including the sweeps in scenes 2, 4 and 5, and may take a minute or two. The random seed is set at the top, so results are reproducible if the chunks are run in order.
 
-`R_(t+1) = clip[R_t + r R_t(1 - R_t) - H_t]`
+## Things to know about the models
 
-Learners update toward conservation when the delayed signal indicates a depleted resource:
+- Delay is counted in time steps. What a step means (season, year, generation) is set by the other parameters, and a delay is only long or short compared with how fast the loop would otherwise correct itself.
+- In the supply model, harvest is a fixed amount per step, not a share of what is left. That makes zero an absorbing state and creates a point of no return. 
+- All parameters are chosen to show mechanisms. 
 
-`p*_(t) = logistic(10(0.50 - R_(t-delay)))`
+## Sources
 
-`p_(t+1) = (1 - alpha)p_t + alpha p*_t`
-
-The only focal experimental parameter is `delay`. The code sweeps delays from 0 to 30 periods and repeats each condition 100 times with varied initial states and small payoff noise.
-
-## Run
-
-Outputs:
-
-- `example_timeseries.csv`: illustrative trajectories for delays 0, 5, 15, and 30.
-- `delay_sweep_results.csv`: all 3,100 repeated simulations.
-- `delay_sweep_summary.csv`: mean outcomes by delay.
-- `delay_sweep.png`: summary figure.
-
-## Exploratory result from the supplied parameterization
-
-Delays 0–14 maintain a mean resource close to 0.65 with no low-resource periods in the final 200 periods. Around delay 15, the system becomes less stable; by delay 30, the mean resource is about 0.14 and approximately 78% of final periods are below the low-resource threshold of 0.20. These are properties of this toy model and parameterization, not empirical estimates.
+- Clark et al. (2026): the observed-payoff and visibility idea used in scene 5.
+- Hoag (2018): pastoral-ecology framing referred to in the scene 5 script.

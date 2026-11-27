@@ -42,3 +42,17 @@ map_dfr(c(0.05, 0.15, 0.25, 0.30, 0.32), run) |>
 
 map_dfr(c(0.05, 0.2, 0.5, 0.8, 0.95), run_feedback) |>
   ggplot(aes(time, R, colour = factor(R0))) + geom_line()
+
+
+# Here we add a delay in years to the model. the people act according to an old view of the lake not how it looks right now
+run_delay <- function(delay, R0 = 0.8, periods = 100) {
+  R <- numeric(periods + 1); R[1] <- R0
+  for (t in seq_len(periods)) {
+    seen <- R[max(1, t - delay)]              # the lake level people are looking at
+    R[t + 1] <- step(R[t], harvest_rule(seen))
+  }
+  tibble(time = 0:periods, R = R, delay = delay)
+}
+
+map_dfr(c(0,1,  3, 8, 12, 20), run_delay) |>
+  ggplot(aes(time, R, colour = factor(delay))) + geom_line()
