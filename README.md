@@ -57,8 +57,8 @@ This produces a single self-contained `story.html`. Rendering runs all the simul
 
 ## Sources
 
-- Clark et al. (2026): the observed-payoff and visibility idea used in scene 5.
-- Hoag (2018): pastoral-ecology framing referred to in the scene 5 script.
+- Clark et al. (2026)
+- Hoag (2018)
 - Schill et al. (2016)
 - Andrews et al. (2024)
-- Maarleveld & Dabgbégnon, (1999)
+- Maarleveld & Dabgbégnon (1999)
