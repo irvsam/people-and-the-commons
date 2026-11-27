@@ -120,4 +120,4 @@ anim <- ggplot(world, aes(x, y, fill = state)) +
   transition_manual(step)
 
 animate(anim, nframes = 100, fps = 10, width = 600, height = 500)
-anim_save("extinction_front.gif")
+anim_save("../output/extinction_front.gif")

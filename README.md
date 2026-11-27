@@ -16,7 +16,7 @@ The models have been built to support my understanding of where my next seminar 
 | 4 | The same supply, read with a delay | How does lag turn a stabilising loop into swings and collapse? |
 | 5 | A shared pasture with payoff-biased imitation | Does it matter that people watch each other and not the pasture? |
 
-## Files
+## Files and outputs
 
 - `story.qmd`: the document. Each scene has its own code and figures.
 - `README.md`: this file.
@@ -27,6 +27,7 @@ Related scripts:
 - `lake_animation.R`: animated water level against the level people are reading.
 
 Two other models created but not included in the story: the spatial extinction front (humans, hunting, fire, megafauna on a grid) and the rangeland grazing model (cattle, sheep and goats, including the village piosphere map).
+The output folder contains all outputs, along with some animations of the model runs.
 
 ## How to render
 

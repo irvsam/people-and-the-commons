@@ -139,4 +139,4 @@ anim_lso <- ggplot(villages, aes(x, y, fill = state)) +
   transition_manual(year)
 
 animate(anim_lso, nframes = 80, fps = 10, width = 800, height = 450)
-anim_save("piosphere.gif")
+anim_save("output/piosphere.gif")
