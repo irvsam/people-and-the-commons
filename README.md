@@ -23,10 +23,10 @@ The models have been built to support my understanding of where my next seminar 
 
 Related scripts:
 
-- `delayed_learning_model.R`: the original delay-sweep model, restructured with the tidyverse (resource plus a conservation norm with learning lag).
+- `delayed_learning_model.R`: the original delay-sweep model.
 - `lake_animation.R`: animated water level against the level people are reading.
 
-Two other models live outside this folder and are not rendered in the story: the spatial extinction front (humans, hunting, fire, megafauna on a grid) and the rangeland grazing model (cattle, sheep and goats, including the village piosphere map).
+Two other models created but not included in the story: the spatial extinction front (humans, hunting, fire, megafauna on a grid) and the rangeland grazing model (cattle, sheep and goats, including the village piosphere map).
 
 ## How to render
 

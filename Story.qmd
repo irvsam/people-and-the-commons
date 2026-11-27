@@ -1,5 +1,5 @@
 ---
-title: "Who is watching the commons?"
+title: "The commons and the people who share it"
 subtitle: "A short story about feedback loops"
 format:
   html:
@@ -200,8 +200,6 @@ map_dfr(c(0, 8, 16, 20), run_delay) |>
   labs(title = "The same people, looking at older and older news",
        x = "Time step", y = "Supply (share of maximum)")
 ```
-
-There is an animation of this available in the output folder.
 
 The next figure repeats the experiment from 100 different starting points.
 
